@@ -17,8 +17,32 @@ img{display:block;width:100%;height:auto;border:0}a{color:inherit;text-decoratio
 @media(max-width:760px){main{width:calc(100% - 24px);margin:12px auto;gap:10px;max-width:560px}.desktop-hero{display:none}.mobile-hero{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:12px;overflow:hidden}.mobile-hero h1{font-size:clamp(24px,6vw,34px);line-height:1.12;margin:0 0 9px;color:var(--text);font-family:ui-monospace,monospace}.mobile-hero p{margin:0;color:var(--heading);font-size:15px;line-height:1.42}.brain-view{width:100%;aspect-ratio:1.82;position:relative;overflow:hidden;margin:12px auto 0;border-radius:8px}.brain-view img{position:absolute;width:422%;max-width:none;right:0;top:0}.tech{grid-template-columns:repeat(2,minmax(0,1fr))}.projects,.engineering,.contacts{grid-template-columns:1fr;gap:10px}.projects>a:nth-child(3) img,.projects>a:nth-child(4) img{clip-path:inset(9% 0 0 0);margin-top:-9%}.panel{aspect-ratio:auto;container-type:normal}.panel .panel-body{padding:13px;gap:8px}.panel h2{font-size:18px;line-height:1.2}.panel h3{font-size:14px}.panel .flow{flex-wrap:wrap;justify-content:flex-start;gap:4px;white-space:normal}.panel .flow span{font-size:12px;line-height:1.4}.panel .flow span.node{padding:3px 6px}.panel .tech-summary,.stack-values{font-size:12px;line-height:1.4}.panel .divider{margin:3px 0}.domains{grid-template-columns:repeat(2,1fr);gap:6px}.domain{font-size:13px;padding:7px 9px}.stack-line{grid-template-columns:1fr;gap:4px;padding-top:6px}.stack-label{font-size:12px}.detail-head,.use-grid{grid-template-columns:1fr}.detail-head img{max-width:240px}.detail-flow{grid-template-columns:1fr 1fr}.detail-card{padding:15px}.domain-page{margin:15px auto;gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 
-/* Fit at the approved desktop panel size; use natural height if a viewer's font settings require it. */
-@media(min-width:761px){.panel{overflow:visible}.panel-body{height:auto;min-height:100%}}
+
+/* Keep both panels confined to their assigned grid columns. Height follows content
+   before the following social row; no aspect-ratio/min-height width transfer. */
+.engineering{width:100%;max-width:100%;grid-template-columns:minmax(0,721fr) minmax(0,805fr)}
+.panel{width:100%;max-width:100%;min-width:0;min-height:0;aspect-ratio:auto;overflow:hidden}
+.panel-body,.stack-grid,.stack-line,.stack-values,.flow,.domains{min-width:0;max-width:100%}
+.panel-body{width:100%;height:auto;min-height:0}
+.stack-line{grid-template-columns:minmax(0,20%) minmax(0,1fr)}
+.stack-label,.stack-values,.tech-summary{white-space:normal;overflow-wrap:break-word}
+.domain{min-width:0;white-space:normal}
+@media(min-width:761px){
+  .ml-panel .panel-body{min-height:24.13cqw}
+  .ops-panel .panel-body{min-height:21.62cqw}
+  .panel .flow{display:grid;align-items:center;gap:.35cqw}
+  .ml-panel .flow{grid-template-columns:repeat(5,minmax(0,1fr) auto) minmax(0,1fr)}
+  .ops-panel .flow{grid-template-columns:repeat(4,minmax(0,1fr) auto) minmax(0,1fr)}
+  .panel .flow span.node{min-width:0;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:.18cqw .35cqw}
+  .panel .flow .arrow{text-align:center}
+  .panel .domain{padding:.36cqw .6cqw}
+}
+@media(max-width:760px){
+  .engineering{grid-template-columns:minmax(0,1fr)}
+  .panel .panel-body{min-height:0}
+  .stack-line{grid-template-columns:minmax(0,1fr)}
+}
+
 </style></head><body><main id="overview" aria-label="Deepika Chintala portfolio preview">
 <header class="desktop-hero"><img data-asset="v2-profile-header.gif" alt="Deepika Chintala | Machine Learning Engineer | Data Scientist | MLOps Engineer" class=""></header>
 <header class="mobile-hero"><h1>Deepika Chintala</h1><p>Machine Learning Engineer | Data Scientist | MLOps Engineer</p><p>Building scalable ML solutions and data-driven products</p><div class="brain-view"><img data-asset="v2-profile-header.gif" alt="Animated brain and laptop" class=""></div></header>
@@ -78,17 +102,6 @@ function routes(){
  }).catch(()=>{});
 }
 routes();
-function fitPanels(){
- const panels=[...document.querySelectorAll('.panel')];
- if(innerWidth<=760){panels.forEach(p=>p.style.minHeight='');return}
- panels.forEach(p=>p.style.minHeight='');
- const need=Math.max(...panels.map(p=>Math.ceil(p.querySelector('.panel-body').scrollHeight+2)));
- // Keep the original aspect-ratio height unless the actual font needs more vertical space.
- const nominal=Math.max(...panels.map(p=>p.getBoundingClientRect().height));
- if(need>nominal+1)panels.forEach(p=>p.style.minHeight=need+'px');
-}
-addEventListener('resize',fitPanels);
-document.fonts.ready.then(fitPanels);
-requestAnimationFrame(fitPanels);
+
 
 </script></body></html>
